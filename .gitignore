@@ -1,0 +1,4 @@
+.pixi/
+.kivy/
+site/
+__pycache__/

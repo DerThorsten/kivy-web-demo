@@ -1,0 +1,452 @@
+#:kivy 3.0
+#:import hex kivy.utils.get_color_from_hex
+#:import FadeTransition kivy.uix.screenmanager.FadeTransition
+#:set BG hex('#14161c')
+#:set SIDE hex('#1c1f28')
+#:set CARD hex('#232733')
+#:set ACCENT hex('#3ea6ff')
+#:set DIM hex('#8a90a0')
+#:set PAD hex('#39405a')
+
+<Card@BoxLayout>:
+    orientation: 'vertical'
+    padding: dp(16)
+    spacing: dp(10)
+    canvas.before:
+        Color:
+            rgba: CARD
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(12)]
+
+<Title@Label>:
+    font_size: '18sp'
+    bold: True
+    size_hint_y: None
+    height: dp(28)
+    text_size: self.size
+    halign: 'left'
+    valign: 'middle'
+
+<Hint@Label>:
+    color: DIM
+    size_hint_y: None
+    height: dp(22)
+    text_size: self.size
+    halign: 'left'
+    valign: 'middle'
+
+<Flat@Button>:
+    background_normal: ''
+    background_down: ''
+    background_color: hex('#2a7fd0') if self.pressed else ACCENT
+    bold: True
+    size_hint_y: None
+    height: dp(42)
+
+<Nav@ToggleButton>:
+    screen: ''
+    group: 'nav'
+    allow_no_selection: False
+    background_normal: ''
+    background_down: ''
+    background_color: ACCENT if self.activated else SIDE
+    color: (1, 1, 1, 1) if self.activated else DIM
+    bold: self.activated
+    size_hint_y: None
+    height: dp(44)
+    text_size: self.width - dp(40), None
+    halign: 'left'
+    on_activated: if self.activated and app.root: app.root.ids.sm.current = self.screen
+
+<Row@Label>:
+    text_size: self.size
+    halign: 'left'
+    valign: 'middle'
+    padding: dp(14), 0
+    font_name: 'RobotoMono-Regular'
+
+<Field@TextInput>:
+    background_normal: ''
+    background_active: ''
+    background_color: BG
+    foreground_color: 1, 1, 1, 1
+    hint_text_color: DIM
+    cursor_color: ACCENT
+    padding: dp(10)
+
+<Pad>:
+    background_normal: ''
+    background_down: ''
+    background_color: [c + (1 - c) * self.flash for c in PAD[:3]] + [1]
+    font_size: '16sp'
+    bold: True
+
+<Sticker@Scatter>:
+    text: ''
+    tint: ACCENT
+    size_hint: None, None
+    size: dp(170), dp(110)
+    canvas:
+        Color:
+            rgba: self.tint or ACCENT
+        RoundedRectangle:
+            size: self.size
+            radius: [dp(14)]
+    Label:
+        size: root.size
+        text: root.text
+        bold: True
+        font_size: '18sp'
+
+BoxLayout:
+    canvas.before:
+        Color:
+            rgba: BG
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    # the navigation
+    BoxLayout:
+        orientation: 'vertical'
+        size_hint_x: None
+        width: dp(170)
+        canvas.before:
+            Color:
+                rgba: SIDE
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        BoxLayout:
+            size_hint_y: None
+            height: dp(70)
+            padding: dp(14)
+            spacing: dp(10)
+            Image:
+                source: 'data/logo/kivy-icon-64.png'
+                size_hint_x: None
+                width: dp(40)
+            Label:
+                text: 'Kitchen\nsink'
+                bold: True
+                text_size: self.size
+                valign: 'middle'
+        Nav:
+            text: 'Home'
+            screen: 'home'
+            activated: True
+        Nav:
+            text: 'Widgets'
+            screen: 'widgets'
+        Nav:
+            text: 'Text'
+            screen: 'text'
+        Nav:
+            text: 'List'
+            screen: 'list'
+        Nav:
+            text: 'Paint'
+            screen: 'paint'
+        Nav:
+            text: 'Balls'
+            screen: 'balls'
+        Nav:
+            text: 'Shader'
+            screen: 'shader'
+        Nav:
+            text: 'Drums'
+            screen: 'drums'
+        Nav:
+            text: 'Stickers'
+            screen: 'stickers'
+        Widget:
+        Hint:
+            text: app.fps
+            font_size: '11sp'
+            padding: dp(14), 0
+            height: dp(30)
+
+    ScreenManager:
+        id: sm
+        transition: FadeTransition(duration=0.15)
+
+        Screen:
+            name: 'home'
+            BoxLayout:
+                orientation: 'vertical'
+                padding: dp(30)
+                spacing: dp(8)
+                Image:
+                    id: logo
+                    source: 'data/logo/kivy-icon-256.png'
+                Label:
+                    text: 'Kivy [b]%s[/b]' % app.version
+                    markup: True
+                    font_size: '34sp'
+                    size_hint_y: None
+                    height: dp(50)
+                Label:
+                    text: 'running on [color=3ea6ff][b]%s[/b][/color]' % app.platform
+                    markup: True
+                    font_size: '18sp'
+                    size_hint_y: None
+                    height: dp(30)
+                Label:
+                    text: 'Plain Kivy code: the same main.py runs on the desktop and in the browser.'
+                    color: DIM
+                    size_hint_y: None
+                    height: dp(40)
+
+        Screen:
+            name: 'widgets'
+            BoxLayout:
+                padding: dp(20)
+                spacing: dp(20)
+                Card:
+                    Title:
+                        text: 'Buttons'
+                    Flat:
+                        text: 'Open a popup'
+                        on_release: app.show_popup()
+                    BoxLayout:
+                        spacing: dp(8)
+                        size_hint_y: None
+                        height: dp(42)
+                        ToggleButton:
+                            text: 'bold'
+                            id: t_bold
+                        ToggleButton:
+                            text: 'italic'
+                            id: t_italic
+                    Spinner:
+                        id: spinner
+                        text: 'small'
+                        values: 'small', 'medium', 'large'
+                        size_hint_y: None
+                        height: dp(42)
+                    Label:
+                        text: 'Sample text'
+                        bold: t_bold.activated
+                        italic: t_italic.activated
+                        font_size: {'medium': '26sp', 'large': '40sp'}.get(spinner.text, '16sp')
+                Card:
+                    Title:
+                        text: 'Values'
+                    BoxLayout:
+                        size_hint_y: None
+                        height: dp(42)
+                        CheckBox:
+                            id: check
+                            size_hint_x: None
+                            width: dp(42)
+                        Label:
+                            text: 'checked' if check.activated else 'not checked'
+                        Switch:
+                            id: switch
+                        Label:
+                            text: 'on' if switch.active else 'off'
+                    Hint:
+                        text: 'slider: %d' % slider.value
+                    Slider:
+                        id: slider
+                        value: 30
+                        size_hint_y: None
+                        height: dp(42)
+                    ProgressBar:
+                        value: slider.value
+                        size_hint_y: None
+                        height: dp(16)
+                    Widget:
+                        size_hint_y: None
+                        height: dp(36)
+                        canvas:
+                            Color:
+                                hsv: slider.value / 100., 0.7, 1
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.width * slider.value / 100., self.height
+                                radius: [dp(8)]
+                    Widget:
+
+        Screen:
+            name: 'text'
+            BoxLayout:
+                padding: dp(20)
+                Card:
+                    Title:
+                        text: 'Text input'
+                    Field:
+                        id: single
+                        hint_text: 'type here'
+                        multiline: False
+                        size_hint_y: None
+                        height: dp(40)
+                    Label:
+                        text: '[color=3ea6ff]%s[/color]  [i](%d characters)[/i]' % (single.text[::-1], len(single.text))
+                        markup: True
+                        font_size: '20sp'
+                        size_hint_y: None
+                        height: dp(40)
+                    Hint:
+                        text: 'Several lines: select, copy, paste, undo'
+                    Field:
+                        text: 'The quick brown fox\njumps over the lazy dog.\n\nGrüße, Привет, ¡Hola!'
+
+        Screen:
+            name: 'list'
+            BoxLayout:
+                padding: dp(20)
+                Card:
+                    Title:
+                        text: '%d of 10000 rows' % len(rows.data)
+                    Field:
+                        hint_text: 'filter'
+                        multiline: False
+                        size_hint_y: None
+                        height: dp(40)
+                        on_text: app.filter_rows(self.text)
+                    RecycleView:
+                        id: rows
+                        viewclass: 'Row'
+                        bar_width: dp(8)
+                        scroll_type: ['bars', 'content']
+                        RecycleBoxLayout:
+                            orientation: 'vertical'
+                            default_size: None, dp(32)
+                            default_size_hint: 1, None
+                            size_hint_y: None
+                            height: self.minimum_height
+
+        Screen:
+            name: 'paint'
+            BoxLayout:
+                padding: dp(20)
+                Card:
+                    BoxLayout:
+                        size_hint_y: None
+                        height: dp(42)
+                        spacing: dp(10)
+                        Hint:
+                            text: 'colour'
+                            size_hint_x: None
+                            width: dp(50)
+                        Slider:
+                            id: hue
+                            max: 1
+                            value: 0.55
+                            on_value: paint.hue = self.value
+                        Hint:
+                            text: 'width'
+                            size_hint_x: None
+                            width: dp(44)
+                        Slider:
+                            id: pen
+                            min: 1
+                            max: 10
+                            value: 3
+                            on_value: paint.pen = self.value
+                        Widget:
+                            size_hint_x: None
+                            width: dp(42)
+                            canvas:
+                                Color:
+                                    hsv: hue.value, 0.8, 1
+                                Ellipse:
+                                    pos: self.center_x - pen.value * 2, self.center_y - pen.value * 2
+                                    size: pen.value * 4, pen.value * 4
+                        Flat:
+                            text: 'Clear'
+                            size_hint_x: None
+                            width: dp(90)
+                            on_release: paint.canvas.clear()
+                    PaintArea:
+                        id: paint
+                        canvas.before:
+                            Color:
+                                rgba: BG
+                            Rectangle:
+                                pos: self.pos
+                                size: self.size
+
+        Screen:
+            name: 'balls'
+            BoxLayout:
+                padding: dp(20)
+                Card:
+                    BoxLayout:
+                        size_hint_y: None
+                        height: dp(42)
+                        spacing: dp(10)
+                        Title:
+                            text: '%d balls: click or drag to add more' % balls.count
+                        Hint:
+                            text: 'gravity'
+                            size_hint_x: None
+                            width: dp(60)
+                        Slider:
+                            min: -1200
+                            max: 2400
+                            value: 1200
+                            size_hint_x: 0.5
+                            on_value: balls.gravity = self.value
+                        Flat:
+                            text: 'Clear'
+                            size_hint_x: None
+                            width: dp(90)
+                            on_release: balls.clear()
+                    Balls:
+                        id: balls
+
+        Screen:
+            name: 'shader'
+            BoxLayout:
+                padding: dp(20)
+                Card:
+                    Title:
+                        text: 'A fragment shader (GLSL): move the pointer over it'
+                    Plasma:
+
+        Screen:
+            name: 'drums'
+            BoxLayout:
+                padding: dp(20)
+                Card:
+                    Title:
+                        text: 'Drum pads (SDL3_mixer)'
+                    GridLayout:
+                        id: pads
+                        cols: 4
+                        spacing: dp(12)
+
+        Screen:
+            name: 'stickers'
+            BoxLayout:
+                padding: dp(20)
+                Card:
+                    BoxLayout:
+                        size_hint_y: None
+                        height: dp(42)
+                        Title:
+                            text: 'Drag them; two fingers rotate and scale'
+                        Flat:
+                            text: 'Spin'
+                            size_hint_x: None
+                            width: dp(90)
+                            on_release: [app.spin(s) for s in stickers.children]
+                    FloatLayout:
+                        id: stickers
+                        Sticker:
+                            text: 'drag me'
+                            pos: stickers.x + dp(30), stickers.y + dp(180)
+                        Sticker:
+                            text: 'me too'
+                            tint: hex('#ff6b8b')
+                            rotation: 12
+                            pos: stickers.x + dp(230), stickers.y + dp(120)
+                        Sticker:
+                            text: 'and me'
+                            tint: hex('#44c98b')
+                            rotation: -8
+                            pos: stickers.x + dp(120), stickers.y + dp(20)

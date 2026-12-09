@@ -1,0 +1,31 @@
+name: pages
+on:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      # the deploy tool only downloads: Kivy for the browser comes from
+      # emscripten-forge, python (pyjs) from npm. The page's options: app/deploy.json
+      - run: git clone --depth 1 --branch web https://github.com/DerThorsten/kivy .kivy
+      - run: python .kivy/kivy/tools/web/deploy.py app --out site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

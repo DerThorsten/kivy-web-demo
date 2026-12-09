@@ -1,0 +1,28 @@
+[workspace]
+name = "kivy-web-demo"
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "linux-64", "win-64"]
+
+[dependencies]
+python = "3.14.*"  # the python of the browser build (pyjs)
+git = "*"
+
+# The deploy tool is part of Kivy's sources (kivy/tools/web, standard library
+# only: Kivy itself is not needed to build the page). Until it is in a Kivy
+# release, it comes from a checkout: .kivy by default, or `pixi run deploy <dir>`.
+[tasks.kivy-src]
+description = "Get Kivy's sources (for the deploy tool) into .kivy"
+cmd = "test -d .kivy || git clone --depth 1 --branch web https://github.com/DerThorsten/kivy .kivy"
+
+# Kivy for the browser comes from emscripten-forge; the page's options
+# (title, packages) are in app/deploy.json
+[tasks.deploy]
+description = "Build the web page into site/: deploy [kivy source dir]"
+args = [{ arg = "kivy", default = ".kivy" }]
+cmd = "python {{ kivy }}/kivy/tools/web/deploy.py app --out site"
+depends-on = ["kivy-src"]
+
+[tasks.serve]
+description = "Serve site/ on http://localhost:8000"
+cmd = "python -m http.server -d site 8000"
+depends-on = ["deploy"]
