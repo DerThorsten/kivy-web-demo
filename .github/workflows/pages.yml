@@ -12,7 +12,7 @@ jobs:
           python-version: "3.14"
       # kivy-webpacker solves the packages and downloads them: Kivy for the
       # browser comes from emscripten-forge, python (pyjs) from npm
-      - run: pip install git+https://github.com/DerThorsten/kivy-webpacker
+      - run: pip install kivy-webpacker
       - run: kivy-webpacker app --out site --title "Kivy kitchen sink"
       - uses: actions/upload-pages-artifact@v3
         with:
