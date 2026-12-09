@@ -5,23 +5,15 @@ platforms = ["osx-arm64", "linux-64", "win-64"]
 
 [dependencies]
 python = "3.14.*"  # the python of the browser build (pyjs)
-git = "*"
-py-rattler = "*"  # the deploy tool solves the page's packages with it
 
-# The deploy tool is part of Kivy's sources (kivy/tools/web; it needs
-# py-rattler, not Kivy itself). Until it is in a Kivy release, it comes from
-# a checkout: .kivy by default, or `pixi run deploy <dir>`.
-[tasks.kivy-src]
-description = "Get Kivy's sources (for the deploy tool) into .kivy"
-cmd = "test -d .kivy || git clone --depth 1 --branch web https://github.com/DerThorsten/kivy .kivy"
+# kivy-webpacker builds the page; Kivy for the browser comes from
+# emscripten-forge (Kivy itself is not needed to build the page)
+[pypi-dependencies]
+kivy-webpacker = { git = "https://github.com/DerThorsten/kivy-webpacker" }
 
-# Kivy for the browser comes from emscripten-forge; the page's options
-# (title, packages) are in app/deploy.json
 [tasks.deploy]
-description = "Build the web page into site/: deploy [kivy source dir]"
-args = [{ arg = "kivy", default = ".kivy" }]
-cmd = "python {{ kivy }}/kivy/tools/web/deploy.py app --out site"
-depends-on = ["kivy-src"]
+description = "Build the web page into site/"
+cmd = "kivy-webpacker app --out site --title 'Kivy kitchen sink'"
 
 [tasks.serve]
 description = "Serve site/ on http://localhost:8000"

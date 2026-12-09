@@ -14,15 +14,18 @@ running it on the desktop (`python app/main.py`) needs Kivy 3.0 there too.
 
 ## How it works
 
+The page is built by
+[kivy-webpacker](https://github.com/DerThorsten/kivy-webpacker):
+
+    kivy-webpacker app --out site --title "Kivy kitchen sink"
+
 - Python in the browser is [pyjs](https://github.com/emscripten-forge/pyjs)
   (CPython compiled to WebAssembly). Its runtime contains SDL3 and WebGL2.
 - Kivy and its dependencies are conda packages of
   [emscripten-forge](https://emscripten-forge.org), built for WebAssembly.
-- Kivy's deploy tool (`kivy/tools/web/deploy.py`) writes a static page: the
-  pyjs runtime, the packages and your app directory as an archive. The
-  packages are solved at build time like any conda environment (with
-  [py-rattler](https://github.com/conda/rattler)) and pinned in the page: no
-  solver in the browser. The tool needs py-rattler, not Kivy.
+- kivy-webpacker writes a static page: the pyjs runtime, the packages (solved
+  when the page is built and pinned, no solver in the browser) and the app
+  directory as an archive.
 
 The result (`site/`) is static files: any web server or static hosting works.
 
@@ -32,20 +35,12 @@ The result (`site/`) is static files: any web server or static hosting works.
    The whole directory is shipped and is the working directory in the browser.
 2. Build the page:
 
-       pip install py-rattler
-       git clone --depth 1 --branch web https://github.com/DerThorsten/kivy .kivy
-       python .kivy/kivy/tools/web/deploy.py app --out site
+       pip install git+https://github.com/DerThorsten/kivy-webpacker
+       kivy-webpacker app --out site
 
-   (Once the tool is in a Kivy release: `python -m kivy.tools.web.deploy app --out site`.)
+   More packages: `--packages numpy "scipy >=1.15"`. All options:
+   `kivy-webpacker --help`.
 3. Look at it: `python -m http.server -d site 8000`.
-
-Options are flags of the tool or keys of an `app/deploy.json`:
-
-| key        | meaning                                                         |
-|------------|-----------------------------------------------------------------|
-| `title`    | the page title                                                  |
-| `main`     | the file that is started (default `main.py`)                    |
-| `packages` | more packages as conda specs, e.g. `["numpy", "scipy >=1.15"]`: from emscripten-forge, pure python ones also from conda-forge |
 
 ## GitHub Pages
 

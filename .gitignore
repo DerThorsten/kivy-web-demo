@@ -1,4 +1,4 @@
 .pixi/
-.kivy/
+pixi.lock
 site/
 __pycache__/
