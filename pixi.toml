@@ -6,10 +6,11 @@ platforms = ["osx-arm64", "linux-64", "win-64"]
 [dependencies]
 python = "3.14.*"  # the python of the browser build (pyjs)
 git = "*"
+py-rattler = "*"  # the deploy tool solves the page's packages with it
 
-# The deploy tool is part of Kivy's sources (kivy/tools/web, standard library
-# only: Kivy itself is not needed to build the page). Until it is in a Kivy
-# release, it comes from a checkout: .kivy by default, or `pixi run deploy <dir>`.
+# The deploy tool is part of Kivy's sources (kivy/tools/web; it needs
+# py-rattler, not Kivy itself). Until it is in a Kivy release, it comes from
+# a checkout: .kivy by default, or `pixi run deploy <dir>`.
 [tasks.kivy-src]
 description = "Get Kivy's sources (for the deploy tool) into .kivy"
 cmd = "test -d .kivy || git clone --depth 1 --branch web https://github.com/DerThorsten/kivy .kivy"

@@ -10,8 +10,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.14"
-      # the deploy tool only downloads: Kivy for the browser comes from
-      # emscripten-forge, python (pyjs) from npm. The page's options: app/deploy.json
+      # the deploy tool solves the packages (py-rattler) and downloads: Kivy for
+      # the browser comes from emscripten-forge, python (pyjs) from npm. The
+      # page's options: app/deploy.json
+      - run: pip install py-rattler
       - run: git clone --depth 1 --branch web https://github.com/DerThorsten/kivy .kivy
       - run: python .kivy/kivy/tools/web/deploy.py app --out site
       - uses: actions/upload-pages-artifact@v3

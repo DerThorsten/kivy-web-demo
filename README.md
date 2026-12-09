@@ -19,9 +19,10 @@ running it on the desktop (`python app/main.py`) needs Kivy 3.0 there too.
 - Kivy and its dependencies are conda packages of
   [emscripten-forge](https://emscripten-forge.org), built for WebAssembly.
 - Kivy's deploy tool (`kivy/tools/web/deploy.py`) writes a static page: the
-  pyjs runtime, the list of packages (pinned at build time, no solver in the
-  browser) and your app directory as an archive. It only downloads; it needs
-  Python's standard library, not Kivy.
+  pyjs runtime, the packages and your app directory as an archive. The
+  packages are solved at build time like any conda environment (with
+  [py-rattler](https://github.com/conda/rattler)) and pinned in the page: no
+  solver in the browser. The tool needs py-rattler, not Kivy.
 
 The result (`site/`) is static files: any web server or static hosting works.
 
@@ -31,6 +32,7 @@ The result (`site/`) is static files: any web server or static hosting works.
    The whole directory is shipped and is the working directory in the browser.
 2. Build the page:
 
+       pip install py-rattler
        git clone --depth 1 --branch web https://github.com/DerThorsten/kivy .kivy
        python .kivy/kivy/tools/web/deploy.py app --out site
 
@@ -43,7 +45,7 @@ Options are flags of the tool or keys of an `app/deploy.json`:
 |------------|-----------------------------------------------------------------|
 | `title`    | the page title                                                  |
 | `main`     | the file that is started (default `main.py`)                    |
-| `packages` | more packages, e.g. `["numpy"]`: from emscripten-forge, pure python ones also from conda-forge |
+| `packages` | more packages as conda specs, e.g. `["numpy", "scipy >=1.15"]`: from emscripten-forge, pure python ones also from conda-forge |
 
 ## GitHub Pages
 
