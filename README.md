@@ -1,8 +1,9 @@
 # kivy-web-demo
 
 A [Kivy](https://kivy.org) app running in the browser, a kitchen sink:
-widgets, text input, a filtered list of 10000 rows, painting, bouncing balls,
-a GLSL shader, drum pads (sound) and stickers to drag around.
+a Box2D tumbler ([pyb2d3](https://github.com/DerThorsten/pyb2d3)) full of Kivy
+logo balls, widgets, text input, a filtered list of 10000 rows, painting, bouncing balls, a GLSL shader, drum pads (sound) and stickers
+to drag around.
 
 The app in `app/` is ordinary Kivy code (for Kivy 3.0), nothing in it is
 specific to the browser. Try it locally: `pixi run serve`, then open

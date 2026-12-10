@@ -134,9 +134,12 @@ BoxLayout:
                 text_size: self.size
                 valign: 'middle'
         Nav:
+            text: 'Box2D integration'
+            screen: 'box2d'
+            activated: True
+        Nav:
             text: 'Home'
             screen: 'home'
-            activated: True
         Nav:
             text: 'Widgets'
             screen: 'widgets'
@@ -171,6 +174,38 @@ BoxLayout:
     ScreenManager:
         id: sm
         transition: FadeTransition(duration=0.15)
+
+        Screen:
+            name: 'box2d'
+            BoxLayout:
+                padding: dp(20)
+                Card:
+                    BoxLayout:
+                        size_hint_y: None
+                        height: dp(42)
+                        spacing: dp(10)
+                        Title:
+                            text: 'Box2D integration: a tumbler (pyb2d3)'
+                        Hint:
+                            text: 'speed'
+                            size_hint_x: None
+                            width: dp(44)
+                        Slider:
+                            min: -2
+                            max: 2
+                            value: tumbler.speed
+                            on_value: tumbler.speed = self.value
+                            size_hint_x: None
+                            width: dp(160)
+                        Flat:
+                            text: 'Reset'
+                            size_hint_x: None
+                            width: dp(80)
+                            on_release: tumbler.reset()
+                    Hint:
+                        text: 'Grab the box or the balls (a finger each), tap the empty space for a blast.'
+                    Tumbler:
+                        id: tumbler
 
         Screen:
             name: 'home'

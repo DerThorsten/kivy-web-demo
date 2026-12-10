@@ -13,7 +13,7 @@ jobs:
       # kivy-webpacker solves the packages and downloads them: Kivy for the
       # browser comes from emscripten-forge, python (pyjs) from npm
       - run: pip install kivy-webpacker
-      - run: kivy-webpacker app --out site --title "Kivy kitchen sink"
+      - run: kivy-webpacker app --out site --title "Kivy kitchen sink" --packages pyb2d3
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

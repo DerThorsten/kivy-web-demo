@@ -13,7 +13,7 @@ kivy-webpacker = "*"
 
 [tasks.deploy]
 description = "Build the web page into site/"
-cmd = "kivy-webpacker app --out site --title 'Kivy kitchen sink'"
+cmd = "kivy-webpacker app --out site --title 'Kivy kitchen sink' --packages pyb2d3"
 
 [tasks.serve]
 description = "Serve site/ on http://localhost:8000"
