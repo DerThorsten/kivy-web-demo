@@ -27,6 +27,19 @@ http://localhost:8000.
    and set *Settings → Pages → Source* to *GitHub Actions*. Every push to
    `main` then publishes the page.
 
-`site/` is static files, so any other static hosting works too. Options
-(more packages, the page title, ...) and what is different in the browser:
-see the README of kivy-webpacker.
+### More packages
+
+Packages your app imports come from
+[emscripten-forge](https://emscripten-forge.org), built for the browser. Add
+them with `--packages`. This demo uses [pyb2d3](https://github.com/DerThorsten/pyb2d3)
+for the tumbler:
+
+    kivy-webpacker app --out site --title "Kivy kitchen sink" --packages pyb2d3
+
+Give several packages separated by spaces, optionally with versions
+(`--packages pyb2d3 "numpy >=2"`); their own dependencies come along. Pure-Python packages that are not on
+emscripten-forge can go into `app/` as plain source files. In the workflow,
+put the same options on the `kivy-webpacker` line of `pages.yml`.
+
+`site/` is static files, so any other static hosting works too. More options
+and what is different in the browser: see the README of kivy-webpacker.
