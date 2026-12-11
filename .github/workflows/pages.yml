@@ -2,6 +2,8 @@ name: pages
 on:
   push:
     branches: [main]
+  # by hand too: a new kivy-webpacker or Kivy needs no change here
+  workflow_dispatch:
 jobs:
   build:
     runs-on: ubuntu-latest
