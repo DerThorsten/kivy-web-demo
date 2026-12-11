@@ -9,7 +9,7 @@ python = "3.14.*"  # the python of the browser build (pyjs)
 # kivy-webpacker builds the page; Kivy for the browser comes from
 # emscripten-forge (Kivy itself is not needed to build the page)
 [pypi-dependencies]
-kivy-webpacker = "*"
+kivy-webpacker = ">=0.2"
 
 [tasks.deploy]
 description = "Build the web page into site/"

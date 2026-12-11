@@ -12,9 +12,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.14"
-      # kivy-webpacker solves the packages and downloads them: Kivy for the
-      # browser comes from emscripten-forge, python (pyjs) from npm
-      - run: pip install kivy-webpacker
+      # kivy-webpacker solves the packages and downloads them, all from
+      # emscripten-forge: python (pyjs), Kivy for the browser, pyb2d3
+      - run: pip install "kivy-webpacker >=0.2"
       - run: kivy-webpacker app --out site --title "Kivy kitchen sink" --packages pyb2d3
       - uses: actions/upload-pages-artifact@v3
         with:
