@@ -2,6 +2,8 @@ name: pages
 on:
   push:
     branches: [main]
+  # a pull request is built and tested, not published
+  pull_request:
   # by hand too: a new pyjs-pack or Kivy needs no change here
   workflow_dispatch:
 jobs:
@@ -21,10 +23,12 @@ jobs:
       # errors is published
       - run: playwright install --with-deps chromium
       - run: pyjs-pack test
-      - uses: actions/upload-pages-artifact@v3
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: site
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     permissions:
       pages: write
