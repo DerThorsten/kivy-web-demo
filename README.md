@@ -15,15 +15,24 @@ http://localhost:8000.
 
 1. Put your app in a directory `app/` with a `main.py` (plus kv files,
    images, sounds, ...).
-2. Build the page with
-   [kivy-webpacker](https://github.com/DerThorsten/kivy-webpacker) and look
-   at it:
+2. Say what the page needs in a `pyproject.toml` (see the one here):
 
-       pip install kivy-webpacker
-       kivy-webpacker app --out site
-       python -m http.server -d site 8000
+   ```toml
+   [tool.pyjs-pack]
+   appdir = "app"
+   outdir = "site"
+   dependencies = ["kivy"]
+   pre-main = "kivy"
+   ```
 
-3. For GitHub Pages: copy `.github/workflows/pages.yml` into your repository
+3. Build the page with [pyjs-pack](https://github.com/DerThorsten/pyjs-pack)
+   and look at it:
+
+       pip install pyjs-pack
+       pyjs-pack build
+       pyjs-pack serve
+
+4. For GitHub Pages: copy `.github/workflows/pages.yml` into your repository
    and set *Settings → Pages → Source* to *GitHub Actions*. Every push to
    `main` then publishes the page.
 
@@ -31,15 +40,14 @@ http://localhost:8000.
 
 Packages your app imports come from
 [emscripten-forge](https://emscripten-forge.org), built for the browser. Add
-them with `--packages`. This demo uses [pyb2d3](https://github.com/DerThorsten/pyb2d3)
+them to `dependencies`. This demo uses [pyb2d3](https://github.com/DerThorsten/pyb2d3)
 for the tumbler:
 
-    kivy-webpacker app --out site --title "Kivy kitchen sink" --packages pyb2d3
+    dependencies = ["kivy", "pyb2d3"]
 
-Give several packages separated by spaces, optionally with versions
-(`--packages pyb2d3 "numpy >=2"`); their own dependencies come along. Pure-Python packages that are not on
-emscripten-forge can go into `app/` as plain source files. In the workflow,
-put the same options on the `kivy-webpacker` line of `pages.yml`.
+Versions are optional (`"numpy >=2"`); their own dependencies come along.
+Pure-Python packages that are not on emscripten-forge can go into `app/` as
+plain source files, or into the page with `[[tool.pyjs-pack.python-packages]]`.
 
 `site/` is static files, so any other static hosting works too. More options
-and what is different in the browser: see the README of kivy-webpacker.
+and what is different in the browser: see the README of pyjs-pack.
