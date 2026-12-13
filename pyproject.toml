@@ -1,0 +1,30 @@
+[project]
+name = "kivy-web-demo"
+version = "0.1.0"
+
+# pixi run serve
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "linux-64", "win-64"]
+
+[tool.pixi.dependencies]
+python = "3.14.*"  # pyjs-pack needs it
+
+[tool.pixi.pypi-dependencies]
+pyjs-pack = ">=0.2"
+
+[tool.pixi.tasks]
+deploy = { cmd = "pyjs-pack build", description = "Build the web page into site/" }
+serve = { cmd = "pyjs-pack serve --open", depends-on = ["deploy"], description = "Serve site/ on http://localhost:8000 and open it" }
+
+# the web page (pyjs-pack build): Kivy and pyb2d3 for the browser come from
+# emscripten-forge (Kivy itself is not needed to build the page)
+[tool.pyjs-pack]
+appdir = "app"
+outdir = "site"
+dependencies = ["kivy", "pyb2d3"]
+pre-main = "kivy"
+package-exclude = ["kivy/tools/"]
+
+[tool.pyjs-pack.page]
+title = "Kivy kitchen sink"

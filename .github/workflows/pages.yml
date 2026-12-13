@@ -2,7 +2,7 @@ name: pages
 on:
   push:
     branches: [main]
-  # by hand too: a new kivy-webpacker or Kivy needs no change here
+  # by hand too: a new pyjs-pack or Kivy needs no change here
   workflow_dispatch:
 jobs:
   build:
@@ -12,10 +12,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.14"
-      # kivy-webpacker solves the packages and downloads them, all from
-      # emscripten-forge: python (pyjs), Kivy for the browser, pyb2d3
-      - run: pip install "kivy-webpacker >=0.2"
-      - run: kivy-webpacker app --out site --title "Kivy kitchen sink" --packages pyb2d3
+      # pyjs-pack solves the packages and downloads them, all from
+      # emscripten-forge: python (pyjs), Kivy for the browser, pyb2d3.
+      # Its options: [tool.pyjs-pack] in pyproject.toml
+      - run: pip install "pyjs-pack[test] >=0.2"
+      - run: pyjs-pack build
+      # the page in headless chromium: only a page whose app starts without
+      # errors is published
+      - run: playwright install --with-deps chromium
+      - run: pyjs-pack test
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
